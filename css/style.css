@@ -1,14 +1,5 @@
-/* =========================================================================
-   Osobní stránka – styly
-   Pořadí: tokeny → základ → komponenty → responzivita → uživatelská nastavení
-   ========================================================================= */
-
-/* -------------------------------------------------------------------------
-   1. Tokeny (světlé schéma)
-   ------------------------------------------------------------------------- */
 :root {
-  /* color-scheme zajistí, že prohlížeč vykreslí i nativní prvky
-     (scrollbary, formuláře) podle zvoleného světlého/tmavého režimu. */
+
   color-scheme: light dark;
 
   --bg: #ffffff;
@@ -33,9 +24,6 @@
   --measure: 68ch;
 }
 
-/* -------------------------------------------------------------------------
-   2. Základ
-   ------------------------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -102,7 +90,6 @@ img {
   height: auto;
 }
 
-/* Odkazy jsou podtržené vždy – nejen barvou (kritérium 1.4.1). */
 a {
   color: var(--link);
   text-decoration-thickness: 0.09em;
@@ -117,17 +104,12 @@ a:visited {
   color: var(--link-visited);
 }
 
-/* Viditelný focus pro klávesnici (2.4.7), myší focus neruší. */
 :focus-visible {
   outline: 0.1875rem solid var(--focus-ring);
   outline-offset: 0.1875rem;
 }
 
-/* -------------------------------------------------------------------------
-   3. Komponenty
-   ------------------------------------------------------------------------- */
 
-/* Přeskočení navigace – mimo obraz jen do chvíle, než dostane focus. */
 .skip-link {
   position: absolute;
   inset-inline-start: var(--gutter);
@@ -142,7 +124,6 @@ a:visited {
   transition: top 0.15s ease-out;
 }
 
-/* Musí přebít a:visited i a:link, jinak by odkaz po návštěvě změnil barvu. */
 .skip-link:link,
 .skip-link:visited {
   color: var(--link-contrast);
@@ -152,8 +133,6 @@ a:visited {
   top: 0;
 }
 
-/* Obsahová „páska“: obsah je vycentrovaný, ale nikdy blíž než --gutter
-   k okraji. Nahrazuje obalový <div class="container">. */
 .site-header,
 main,
 footer {
@@ -171,7 +150,7 @@ footer {
   font-size: 1.0625rem;
 }
 
-/* Navigace: cíle mají nejméně 2,75 × 2,75 rem (2.5.8). */
+
 .site-header nav {
   margin-block-start: 1rem;
 }
@@ -185,8 +164,6 @@ footer {
   list-style: none;
 }
 
-/* <li> je flex kontejner, aby odkaz nevisel na baseline řádkového boxu –
-   tím se všechny položky zarovnají na stejnou výšku. */
 .site-header nav li {
   display: flex;
 }
@@ -209,8 +186,6 @@ main section > h2 {
   margin-block-start: 0;
 }
 
-/* Karta = jemný podklad + plný okraj. Okraj s kontrastem ≥ 3:1 drží
-   hranici i bez spoléhání na barvu podkladu (1.4.11). */
 .card {
   background-color: var(--surface);
   border: 0.0625rem solid var(--border);
@@ -223,8 +198,6 @@ main section > h2 {
   margin-block-end: 0;
 }
 
-/* Portrét v sekci O mně – menší než karta, poměr stran drží atributy
-   width/height v HTML, aby obsah neposkakoval při načítání. */
 .profile-photo {
   width: min(100%, 18rem);
   height: auto;
@@ -232,13 +205,12 @@ main section > h2 {
   border-radius: var(--radius);
 }
 
-/* Mřížka projektů: rozvržení řeší breakpointy níže. */
 .card-grid {
   display: grid;
   gap: clamp(1rem, 3vw, 1.5rem);
 }
 
-/* Náhledy projektů – šířku řeší mřížka, poměr stran drží atributy v HTML. */
+
 .card-grid img {
   width: 100%;
   height: auto;
@@ -246,7 +218,6 @@ main section > h2 {
   border-radius: calc(var(--radius) - 0.2rem);
 }
 
-/* Tabulka dovedností */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -271,7 +242,7 @@ thead th {
   background-color: var(--surface-strong);
 }
 
-/* Kontakt */
+
 address {
   font-style: normal;
   overflow-wrap: break-word;
@@ -288,11 +259,8 @@ footer {
   font-size: 0.9375rem;
 }
 
-/* -------------------------------------------------------------------------
-   4. Responzivita (mobile first → širší obrazovky)
-   ------------------------------------------------------------------------- */
 
-/* 40em: titulek a navigace vedle sebe. */
+
 @media (min-width: 40em) {
   .site-header {
     display: grid;
@@ -321,14 +289,14 @@ footer {
   }
 }
 
-/* 60em: projekty ve dvou sloupcích. */
+
 @media (min-width: 60em) {
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* 80em: projekty ve třech sloupcích, o něco širší obsah. */
+
 @media (min-width: 80em) {
   :root {
     --max-width: 78rem;
@@ -339,11 +307,6 @@ footer {
   }
 }
 
-/* -------------------------------------------------------------------------
-   5. Uživatelská nastavení
-   ------------------------------------------------------------------------- */
-
-/* Tmavý režim */
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121214;
@@ -364,7 +327,6 @@ footer {
   }
 }
 
-/* Vyšší kontrast – plné barvy, silnější okraje, bez stínů. */
 @media (prefers-contrast: more) {
   :root {
     --bg: #ffffff;
@@ -417,7 +379,7 @@ footer {
   }
 }
 
-/* Omezený pohyb – vypnutí přechodů, animací a plynulého scrollování. */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -433,7 +395,7 @@ footer {
   }
 }
 
-/* Omezená průhlednost – žádné poloprůhledné vrstvy ani stíny. */
+
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --shadow: none;
@@ -460,7 +422,7 @@ footer {
   }
 }
 
-/* Vynucené barvy (Windows kontrastní režim) – spoleh na systémovou paletu. */
+
 @media (forced-colors: active) {
   :root {
     --shadow: none;
