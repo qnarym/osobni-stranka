@@ -12,7 +12,8 @@
 
   --link: #1a7f37;
   --link-visited: #6b2fa0;
-  --link-contrast: #ffffff; --focus-ring: #0b5cad;
+  --link-contrast: #ffffff;
+  --focus-ring: #0b5cad;
 
   --border: #6b6b6b;
   --shadow: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.10), 0 0.375rem 1.25rem rgb(0 0 0 / 0.07);
