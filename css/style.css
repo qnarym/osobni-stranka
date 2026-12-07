@@ -1,0 +1,495 @@
+/* =========================================================================
+   Osobní stránka – styly
+   Pořadí: tokeny → základ → komponenty → responzivita → uživatelská nastavení
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1. Tokeny (světlé schéma)
+   ------------------------------------------------------------------------- */
+:root {
+  /* color-scheme zajistí, že prohlížeč vykreslí i nativní prvky
+     (scrollbary, formuláře) podle zvoleného světlého/tmavého režimu. */
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --surface: #f4f4f5;
+  --surface-strong: #e6e6e9;
+  --header-bg: #f4f4f5;
+
+  --text: #1b1b1f;
+  --text-muted: #52525b;
+
+  --link: #0b5cad;
+  --link-visited: #6b2fa0;
+  --link-contrast: #ffffff; /* text na ploše --link */
+  --focus-ring: #0b5cad;
+
+  --border: #6b6b6b;
+  --shadow: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.10), 0 0.375rem 1.25rem rgb(0 0 0 / 0.07);
+
+  --radius: 0.6rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --max-width: 72rem;
+  --measure: 68ch;
+}
+
+/* -------------------------------------------------------------------------
+   2. Základ
+   ------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem; /* mírně větší základní text */
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin-block: 0 0.5em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 2rem + 2.5vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.3rem + 1.2vw, 2rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p,
+ul,
+ol {
+  max-width: var(--measure);
+}
+
+p {
+  margin-block: 0 1em;
+}
+
+ul,
+ol {
+  padding-inline-start: 1.35em;
+}
+
+main li + li {
+  margin-block-start: 0.25rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Odkazy jsou podtržené vždy – nejen barvou (kritérium 1.4.1). */
+a {
+  color: var(--link);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+/* Viditelný focus pro klávesnici (2.4.7), myší focus neruší. */
+:focus-visible {
+  outline: 0.1875rem solid var(--focus-ring);
+  outline-offset: 0.1875rem;
+}
+
+/* -------------------------------------------------------------------------
+   3. Komponenty
+   ------------------------------------------------------------------------- */
+
+/* Přeskočení navigace – mimo obraz jen do chvíle, než dostane focus. */
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--gutter);
+  top: -6rem;
+  z-index: 10;
+  padding: 0.75rem 1.1rem;
+  background-color: var(--link);
+  color: var(--link-contrast);
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease-out;
+}
+
+/* Musí přebít a:visited i a:link, jinak by odkaz po návštěvě změnil barvu. */
+.skip-link:link,
+.skip-link:visited {
+  color: var(--link-contrast);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Obsahová „páska“: obsah je vycentrovaný, ale nikdy blíž než --gutter
+   k okraji. Nahrazuje obalový <div class="container">. */
+.site-header,
+main,
+footer {
+  padding-inline: max(var(--gutter), calc((100% - var(--max-width)) / 2));
+}
+
+.site-header {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) 1rem;
+  background-color: var(--header-bg);
+  border-block-end: 0.0625rem solid var(--border);
+}
+
+.site-header p {
+  color: var(--text-muted);
+  font-size: 1.0625rem;
+}
+
+/* Navigace: cíle mají nejméně 2,75 × 2,75 rem (2.5.8). */
+.site-header nav {
+  margin-block-start: 1rem;
+}
+
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* <li> je flex kontejner, aby odkaz nevisel na baseline řádkového boxu –
+   tím se všechny položky zarovnají na stejnou výšku. */
+.site-header nav li {
+  display: flex;
+}
+
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.6rem;
+  border-radius: 0.35rem;
+}
+
+main {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 2.75rem);
+  padding-block: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+main section > h2 {
+  margin-block-start: 0;
+}
+
+/* Karta = jemný podklad + plný okraj. Okraj s kontrastem ≥ 3:1 drží
+   hranici i bez spoléhání na barvu podkladu (1.4.11). */
+.card {
+  background-color: var(--surface);
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  box-shadow: var(--shadow);
+}
+
+.card > :last-child {
+  margin-block-end: 0;
+}
+
+/* Portrét v sekci O mně – menší než karta, poměr stran drží atributy
+   width/height v HTML, aby obsah neposkakoval při načítání. */
+.profile-photo {
+  width: min(100%, 18rem);
+  height: auto;
+  margin-block-end: 1.25rem;
+  border-radius: var(--radius);
+}
+
+/* Mřížka projektů: rozvržení řeší breakpointy níže. */
+.card-grid {
+  display: grid;
+  gap: clamp(1rem, 3vw, 1.5rem);
+}
+
+/* Náhledy projektů – šířku řeší mřížka, poměr stran drží atributy v HTML. */
+.card-grid img {
+  width: 100%;
+  height: auto;
+  margin-block-end: 1rem;
+  border-radius: calc(var(--radius) - 0.2rem);
+}
+
+/* Tabulka dovedností */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg);
+}
+
+caption {
+  padding-block-end: 0.6rem;
+  font-weight: 600;
+  text-align: start;
+}
+
+th,
+td {
+  padding: 0.55rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+thead th {
+  background-color: var(--surface-strong);
+}
+
+/* Kontakt */
+address {
+  font-style: normal;
+  overflow-wrap: break-word;
+}
+
+address p {
+  margin-block-end: 0;
+}
+
+footer {
+  padding-block: 1.5rem;
+  border-block-start: 0.0625rem solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+/* -------------------------------------------------------------------------
+   4. Responzivita (mobile first → širší obrazovky)
+   ------------------------------------------------------------------------- */
+
+/* 40em: titulek a navigace vedle sebe. */
+@media (min-width: 40em) {
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    align-items: end;
+  }
+
+  .site-header h1 {
+    grid-area: 1 / 1;
+    margin-block-end: 0.15em;
+  }
+
+  .site-header p {
+    grid-area: 2 / 1;
+    margin-block-end: 0;
+  }
+
+  .site-header nav {
+    grid-area: 1 / 2 / 3 / 3;
+    margin-block-start: 0;
+  }
+
+  .site-header nav ul {
+    justify-content: flex-end;
+  }
+}
+
+/* 60em: projekty ve dvou sloupcích. */
+@media (min-width: 60em) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 80em: projekty ve třech sloupcích, o něco širší obsah. */
+@media (min-width: 80em) {
+  :root {
+    --max-width: 78rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* -------------------------------------------------------------------------
+   5. Uživatelská nastavení
+   ------------------------------------------------------------------------- */
+
+/* Tmavý režim */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121214;
+    --surface: #1d1d21;
+    --surface-strong: #2a2a30;
+    --header-bg: #1d1d21;
+
+    --text: #ececf1;
+    --text-muted: #b9b9c3;
+
+    --link: #8ab4f8;
+    --link-visited: #d0a8ff;
+    --link-contrast: #101014; /* tmavý text na světle modré ploše */
+    --focus-ring: #8ab4f8;
+
+    --border: #8a8a94;
+    --shadow: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.5), 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
+  }
+}
+
+/* Vyšší kontrast – plné barvy, silnější okraje, bez stínů. */
+@media (prefers-contrast: more) {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-strong: #e5e5e5;
+    --header-bg: #ffffff;
+
+    --text: #000000;
+    --text-muted: #1b1b1f;
+
+    --link: #00417a;
+    --link-visited: #4a1d73;
+    --focus-ring: #000000;
+
+    --border: #000000;
+    --shadow: none;
+  }
+
+  .card,
+  table,
+  th,
+  td {
+    border-width: 0.125rem;
+  }
+
+  a {
+    text-decoration-thickness: 0.14em;
+  }
+
+  :focus-visible {
+    outline-width: 0.25rem;
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #000000;
+    --surface-strong: #1f1f1f;
+    --header-bg: #000000;
+
+    --text: #ffffff;
+    --text-muted: #f0f0f0;
+
+    --link: #a8c7ff;
+    --link-visited: #e2c4ff;
+    --focus-ring: #ffffff;
+
+    --border: #ffffff;
+  }
+}
+
+/* Omezený pohyb – vypnutí přechodů, animací a plynulého scrollování. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Omezená průhlednost – žádné poloprůhledné vrstvy ani stíny. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --shadow: none;
+  }
+
+  .card,
+  .site-header,
+  footer,
+  .skip-link {
+    background-color: var(--surface);
+    backdrop-filter: none;
+  }
+
+  footer {
+    background-color: var(--bg);
+  }
+
+  .site-header {
+    background-color: var(--header-bg);
+  }
+
+  .skip-link {
+    background-color: var(--link);
+  }
+}
+
+/* Vynucené barvy (Windows kontrastní režim) – spoleh na systémovou paletu. */
+@media (forced-colors: active) {
+  :root {
+    --shadow: none;
+  }
+
+  .card,
+  .site-header,
+  table,
+  th,
+  td,
+  footer {
+    border-color: CanvasText;
+  }
+
+  a {
+    color: LinkText;
+  }
+
+  a:visited {
+    color: VisitedText;
+  }
+
+  .skip-link {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

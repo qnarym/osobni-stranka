@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO (tmavý režim): po přidání tmavého schématu změňte content na "light dark" -->
-  <meta name="color-scheme" content="light">
-  <title>TODO: Jméno Příjmení – osobní stránka</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Osobní stránka Tomáše Špalka – student IT, programování, elektronika a technické projekty.">
+  <title>Tomáš Jan Špalek – osobní stránka</title>
+  <link rel="icon" href="img/favicon-64.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#obsah">Přejít na obsah</a>
 
   <header class="site-header">
-    <h1>TODO: Jméno Příjmení</h1>
-    <p>TODO: jedna věta o vás.</p>
+    <h1>Tomáš Jan Špalek</h1>
+    <p>Student IT, který rád programuje, bastlí elektroniku a pouští se do vlastních technických projektů.</p>
     <nav aria-label="Hlavní navigace">
       <ul>
         <li><a href="#o-mne">O mně</a></li>
@@ -28,25 +29,38 @@
 
     <section id="o-mne" class="card" aria-labelledby="o-mne-nadpis">
       <h2 id="o-mne-nadpis">O mně</h2>
-      <!-- TODO: vložte fotku nebo obrázek do složky img/, odkomentujte řádek níže
-           a vyplňte výstižný alt (u čistě dekorativního obrázku alt prázdný):
-      -->
-      <p>TODO: pár vět o vás.</p>
+      <img class="profile-photo" src="img/tomas-spalek.jpg" alt="Tomáš Jan Špalek" width="720" height="960">
+      <p>Jsem student IT na SPŠE Ječná. Nejvíc mě baví projekty, kde se potká software s hardwarem – programování, 3D tisk, Raspberry Pi, elektronika i úpravy aut. Rád si věci zkouším na vlastní kůži: rozebrat, pochopit, jak fungují, a pak je postavit po svém. Když zrovna neprogramuju, nejčastěji něco tisknu nebo pájím.</p>
     </section>
 
     <section id="projekty" aria-labelledby="projekty-nadpis">
       <h2 id="projekty-nadpis">Projekty</h2>
-      <!-- TODO: alespoň tři položky, každá s obrázkem. Zkopírujte celý prvek article a upravte ho. -->
-      <article class="card">
-        <h3>TODO: název projektu</h3>
-        <p>TODO: stručný popis projektu.</p>
-      </article>
+      <div class="card-grid">
+        <article class="card">
+          <img src="img/opravar-matrixu.jpg" alt="Snímek ze hry Opravař matrixu v Unity" width="720" height="436">
+          <h3>Opravař matrixu – 3D hra v Unity</h3>
+          <p>Školní projekt vytvořený v Unity. Hráč se pohybuje v prostředí matrixu a plní úkoly k jeho opravě. Projekt využívá C#, interakce s objekty a herní logiku.</p>
+        </article>
+
+        <article class="card">
+          <img src="img/akcni-kamera.jpg" alt="Akční kamera postavená na Raspberry Pi Zero 2 W" width="720" height="540">
+          <h3>Raspberry Pi – akční kamera</h3>
+          <p>Vlastní projekt kompaktní akční kamery postavené na Raspberry Pi Zero 2 W a kamerovém modulu. Kamera nahrává video na SD kartu a zobrazuje živý obraz na malém displeji, takže se obejde bez připojeného monitoru. Je napájená z baterie a počítá s připevněním na helmu nebo řídítka.</p>
+        </article>
+
+        <article class="card">
+          <img src="img/tomino-jumper.jpg" alt="Titulní obrazovka hry Tomino Jumper" width="720" height="540">
+          <h3>Tomino Jumper – 2D skákačka v Javě</h3>
+          <p>Vlastní platformová hra napsaná v Javě, ve které se hráč probíjí pěti úrovněmi až na vrchol mapy. Nechybí vlastní fyzika skoku, kolize, interaktivní cedulky a memísky.</p>
+          <p><a href="https://github.com/qnarym/tomino-jumper">Zdrojový kód hry na GitHubu</a></p>
+        </article>
+      </div>
     </section>
 
     <section id="dovednosti" aria-labelledby="dovednosti-nadpis">
       <h2 id="dovednosti-nadpis">Dovednosti</h2>
       <table>
-        <caption>TODO: popisek tabulky</caption>
+        <caption>Přehled dovedností a jejich úrovně</caption>
         <thead>
           <tr>
             <th scope="col">Dovednost</th>
@@ -55,8 +69,36 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row">TODO: dovednost</th>
-            <td>TODO: úroveň</td>
+            <th scope="row">C#</th>
+            <td>Středně pokročilý</td>
+          </tr>
+          <tr>
+            <th scope="row">Java</th>
+            <td>Základy až středně pokročilý</td>
+          </tr>
+          <tr>
+            <th scope="row">HTML</th>
+            <td>Základy</td>
+          </tr>
+          <tr>
+            <th scope="row">CSS</th>
+            <td>Základy</td>
+          </tr>
+          <tr>
+            <th scope="row">Unity</th>
+            <td>Základy až středně pokročilý</td>
+          </tr>
+          <tr>
+            <th scope="row">Python</th>
+            <td>Základy</td>
+          </tr>
+          <tr>
+            <th scope="row">Raspberry Pi a elektronika</th>
+            <td>Praktické zkušenosti</td>
+          </tr>
+          <tr>
+            <th scope="row">3D tisk a CAD</th>
+            <td>Praktické zkušenosti</td>
           </tr>
         </tbody>
       </table>
@@ -65,15 +107,16 @@
     <section id="kontakt" class="card" aria-labelledby="kontakt-nadpis">
       <h2 id="kontakt-nadpis">Kontakt</h2>
       <address>
-        <!-- TODO: e-mail jako odkaz (mailto:), případně město nebo odkaz na profil -->
-        <p>E-mail: <a href="mailto:TODO">TODO</a></p>
+        <p>E-mail: <a href="mailto:tomjanspalek@gmail.com">tomjanspalek@gmail.com</a></p>
+        <p>GitHub: <a href="https://github.com/qnarym">github.com/qnarym</a></p>
+        <p>Instagram: <a href="https://www.instagram.com/tom_wolkren/">@tom_wolkren</a></p>
       </address>
     </section>
 
   </main>
 
   <footer>
-    <p>© TODO: rok a jméno</p>
+    <p>© 2026 Tomáš Špalek. Všechna práva vyhrazena.</p>
   </footer>
 </body>
 </html>
