@@ -2,6 +2,10 @@
 
 Osobní stránka Tomáše Jana Špalka (student IT, SPŠE Ječná).
 
+#  odkaz na stranku
+
+https://qnarym.github.io/osobni-stranka/
+
 ## Media rules
 
 | Pravidlo | Co se mění | Proč |
