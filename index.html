@@ -1,122 +1,193 @@
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+
   <meta name="description" content="Osobní stránka Tomáše Špalka – student IT, programování, elektronika a technické projekty.">
+
   <title>Tomáš Jan Špalek – osobní stránka</title>
+
   <link rel="icon" href="img/favicon-64.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
+
   <a class="skip-link" href="#obsah">Přejít na obsah</a>
 
   <header class="site-header">
+
     <h1>Tomáš Jan Špalek</h1>
+
     <p>Student IT, který rád programuje, bastlí elektroniku a pouští se do vlastních technických projektů.</p>
+
     <nav aria-label="Hlavní navigace">
       <ul>
         <li><a href="#o-mne">O mně</a></li>
         <li><a href="#projekty">Projekty</a></li>
         <li><a href="#dovednosti">Dovednosti</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
     </nav>
+
   </header>
 
   <main id="obsah" tabindex="-1">
 
     <section id="o-mne" class="card" aria-labelledby="o-mne-nadpis">
+
       <h2 id="o-mne-nadpis">O mně</h2>
+
       <img class="profile-photo" src="img/tomas-spalek.jpg" alt="Portrét Tomáše Jana Špalka" width="720" height="960">
+
       <p>Jsem student IT na SPŠE Ječná. Nejvíc mě baví projekty, kde se potká software s hardwarem – programování, 3D tisk, Raspberry Pi, elektronika i úpravy aut. Rád si věci zkouším na vlastní kůži: rozebrat, pochopit, jak fungují, a pak je postavit po svém. Když zrovna neprogramuju, nejčastěji něco tisknu nebo pájím.</p>
+
     </section>
 
     <section id="projekty" aria-labelledby="projekty-nadpis">
+
       <h2 id="projekty-nadpis">Projekty</h2>
+
       <div class="card-grid">
+
         <article class="card">
+
           <img src="img/opravar-matrixu.jpg" alt="Snímek ze hry Opravař matrixu v Unity" width="720" height="436">
+
           <h3>Opravař matrixu – 3D hra v Unity</h3>
+
           <p>Školní projekt vytvořený v Unity. Hráč se pohybuje v prostředí matrixu a plní úkoly k jeho opravě. Projekt využívá C#, interakce s objekty a herní logiku.</p>
+
         </article>
 
         <article class="card">
+
           <img src="img/akcni-kamera.jpg" alt="Akční kamera postavená na Raspberry Pi Zero 2 W" width="720" height="540">
+
           <h3>Raspberry Pi – akční kamera</h3>
+
           <p>Vlastní projekt kompaktní akční kamery postavené na Raspberry Pi Zero 2 W a kamerovém modulu. Kamera nahrává video na SD kartu a zobrazuje živý obraz na malém displeji, takže se obejde bez připojeného monitoru. Je napájená z baterie a počítá s připevněním na helmu nebo řídítka.</p>
+
         </article>
 
         <article class="card">
+
           <img src="img/tomino-jumper.jpg" alt="Titulní obrazovka hry Tomino Jumper" width="720" height="540">
+
           <h3>tomino jumper</h3>
+
           <p>Vlastní platformová hra napsaná v Javě, ve které se hráč probíjí pěti úrovněmi až na vrchol mapy. Nechybí vlastní fyzika skoku, kolize, interaktivní cedulky a memísky.</p>
+
           <p><a href="https://github.com/qnarym/tomino-jumper">Zdrojový kód hry Tomino Jumper na GitHubu</a></p>
+
         </article>
+
       </div>
+
     </section>
 
     <section id="dovednosti" aria-labelledby="dovednosti-nadpis">
+
       <h2 id="dovednosti-nadpis">Dovednosti</h2>
+
       <table>
+
         <caption>Přehled dovedností a jejich úrovně</caption>
+
         <thead>
           <tr>
             <th scope="col">Dovednost</th>
             <th scope="col">Úroveň</th>
           </tr>
         </thead>
+
         <tbody>
+
           <tr>
             <th scope="row">C#</th>
             <td>Středně pokročilý</td>
           </tr>
+
           <tr>
             <th scope="row">Java</th>
             <td>Java Fundations, Programming</td>
           </tr>
+
           <tr>
             <th scope="row">HTML</th>
             <td>Základy</td>
           </tr>
+
           <tr>
             <th scope="row">CSS</th>
             <td>Základy</td>
           </tr>
+
           <tr>
             <th scope="row">Unity</th>
             <td>Základy až středně pokročilý</td>
           </tr>
+
           <tr>
             <th scope="row">Python</th>
             <td>Základy</td>
           </tr>
+
           <tr>
             <th scope="row">Raspberry Pi a elektronika</th>
             <td>Profík</td>
           </tr>
+
           <tr>
             <th scope="row">3D tisk a CAD</th>
             <td>Praktické zkušenosti</td>
           </tr>
+
         </tbody>
+
       </table>
+
+    </section>
+
+    <section id="galerie" class="card" aria-labelledby="galerie-nadpis">
+
+      <h2 id="galerie-nadpis">Galerie</h2>
+
+      <p>Fotografie mých projektů, techniky, aut a dalších věcí, kterým se věnuji.</p>
+
+      <p>
+        <a href="galerie.html">Prohlédnout galerii →</a>
+      </p>
+
     </section>
 
     <section id="kontakt" class="card" aria-labelledby="kontakt-nadpis">
+
       <h2 id="kontakt-nadpis">Kontakt</h2>
+
       <address>
+
         <p>E-mail: <a href="mailto:tomjanspalek@gmail.com">tomjanspalek@gmail.com</a></p>
+
         <p>GitHub: <a href="https://github.com/qnarym">github.com/qnarym</a></p>
+
         <p>Instagram: <a href="https://www.instagram.com/tom_wolkren/">@tom_wolkren</a></p>
+
       </address>
+
     </section>
 
   </main>
 
   <footer>
+
     <p>© 2026 Tomáš Špalek. Všechna práva vyhrazena.</p>
+
   </footer>
+
 </body>
 </html>
